@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I'm So Sorry</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Sacramento&display=swap');
+        
+        body {
+            background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 100%);
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+        }
+
+        .cursive {
+            font-family: 'Sacramento', cursive;
+        }
+
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .heart {
+            color: #e91e63;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container mx-auto px-4">
+        <div class="glass-card max-w-md mx-auto p-8 text-center animate__animated animate__fadeInUp">
+            <div class="text-6xl mb-4 floating">😔</div>
+            
+            <h1 class="text-3xl font-bold text-pink-600 mb-2">I'm So Sorry...</h1>
+            <div class="w-16 h-1 bg-pink-400 mx-auto mb-6 rounded-full"></div>
+
+            <div class="text-gray-700 leading-relaxed space-y-4 text-sm md:text-base">
+                <p>
+                    Hai Sayang, aku mau minta maaf ya... 
+                    Tadi aku <strong>salah baca chat kamu</strong> dan malah salah ngomong juga.
+                </p>
+                <p>
+                    Aku nggak bermaksud kayak gitu, murni karena aku kurang teliti bacanya. 
+                    Maafin aku ya kalau kata-kataku tadi bikin kamu nggak nyaman atau sedih.
+                </p>
+                <p class="cursive text-4xl text-pink-500 py-2">
+                    I love you so much
+                </p>
+            </div>
+
+            <div class="mt-8">
+                <button onclick="forgiveMe()" class="bg-pink-500 hover:bg-pink-600 text-white font-bold py-3 px-8 rounded-full transition duration-300 transform hover:scale-105 shadow-lg">
+                    Maafin Aku? ✨
+                </button>
+            </div>
+
+            <p id="response" class="mt-4 text-pink-600 font-semibold hidden animate__animated animate__heartBeat">
+                Terima kasih sayang! Janji nggak ceroboh lagi 💖
+            </p>
+        </div>
+    </div>
+
+    <div class="absolute top-10 left-10 text-pink-300 opacity-50 text-4xl floating" style="animation-delay: 0.5s;">☁️</div>
+    <div class="absolute bottom-10 right-10 text-pink-300 opacity-50 text-4xl floating" style="animation-delay: 1s;">☁️</div>
+    <div class="absolute top-1/4 right-20 text-pink-400 opacity-30 text-2xl heart">❤️</div>
+    <div class="absolute bottom-1/4 left-20 text-pink-400 opacity-30 text-2xl heart">❤️</div>
+
+    <script>
+        function forgiveMe() {
+            const response = document.getElementById('response');
+            response.classList.remove('hidden');
+            
+            // Efek Konfeti Sederhana (Emoji)
+            for(let i = 0; i < 20; i++) {
+                createHeart();
+            }
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.innerHTML = '❤️';
+            heart.style.position = 'fixed';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.top = '100vh';
+            heart.style.fontSize = Math.random() * 20 + 10 + 'px';
+            heart.style.transition = 'transform 3s linear, opacity 3s';
+            heart.style.zIndex = '1000';
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.style.transform = `translateY(-110vh) rotate(${Math.random() * 360}deg)`;
+                heart.style.opacity = '0';
+            }, 100);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
